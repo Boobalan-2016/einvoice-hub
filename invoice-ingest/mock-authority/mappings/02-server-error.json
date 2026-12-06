@@ -1,0 +1,9 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "POST",
+    "urlPath": "/invoices",
+    "bodyPatterns": [{ "contains": "INV-5XX" }]
+  },
+  "response": { "status": 503, "body": "Service Unavailable" }
+}

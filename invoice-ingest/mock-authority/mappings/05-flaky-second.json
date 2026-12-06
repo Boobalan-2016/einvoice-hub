@@ -1,0 +1,15 @@
+{
+  "priority": 1,
+  "scenarioName": "flaky",
+  "requiredScenarioState": "Recovered",
+  "request": {
+    "method": "POST",
+    "urlPath": "/invoices",
+    "bodyPatterns": [{ "contains": "INV-FLAKY" }]
+  },
+  "response": {
+    "status": 201,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": { "reference": "SG-FLAKY-OK", "status": "ACCEPTED" }
+  }
+}

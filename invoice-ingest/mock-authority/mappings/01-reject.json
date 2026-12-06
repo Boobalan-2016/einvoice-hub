@@ -1,0 +1,16 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "POST",
+    "urlPath": "/invoices",
+    "bodyPatterns": [{ "contains": "INV-REJECT" }]
+  },
+  "response": {
+    "status": 422,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "status": "REJECTED",
+      "errors": [{ "code": "GST-001", "message": "Invalid GST registration number for supplier" }]
+    }
+  }
+}

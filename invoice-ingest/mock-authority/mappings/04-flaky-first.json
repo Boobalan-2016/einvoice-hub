@@ -1,0 +1,12 @@
+{
+  "priority": 1,
+  "scenarioName": "flaky",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "Recovered",
+  "request": {
+    "method": "POST",
+    "urlPath": "/invoices",
+    "bodyPatterns": [{ "contains": "INV-FLAKY" }]
+  },
+  "response": { "status": 503, "body": "Temporarily unavailable" }
+}

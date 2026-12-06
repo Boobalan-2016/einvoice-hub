@@ -1,0 +1,9 @@
+{
+  "priority": 10,
+  "request": { "method": "POST", "urlPath": "/invoices" },
+  "response": {
+    "status": 201,
+    "headers": { "Content-Type": "application/json" },
+    "body": "{\"reference\":\"SG-{{randomValue length=10 type='ALPHANUMERIC' uppercase=true}}\",\"status\":\"ACCEPTED\"}"
+  }
+}

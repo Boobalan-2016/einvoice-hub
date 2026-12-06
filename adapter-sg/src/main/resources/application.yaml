@@ -1,0 +1,50 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: adapter-sg
+  datasource:
+    url: jdbc:mysql://localhost:3306/adapter_sg_db
+    username: einvoice
+    password: einvoice
+  flyway:
+    enabled: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: adapter-sg
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+    listener:
+      concurrency: 3
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      properties:
+        enable.idempotence: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+authority:
+  base-url: http://localhost:8090
+  connect-timeout-ms: 2000
+  read-timeout-ms: 5000
+  retry:
+    max-attempts: 3
+    initial-wait-ms: 500
+
+outbox:
+  batch-size: 50
+  poll-interval-ms: 500
